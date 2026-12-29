@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenKGP — IIT Kharagpur 3D Campus</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Subtle loading / welcome overlay -->
+      <div id="welcome-overlay">
+        <div class="welcome-card">
+          <div class="welcome-badge">REAL 1:1 OPENSTREETMAP · LOW-POLY 3D</div>
+          <h1>OpenKGP</h1>
+          <p>Explore the real IIT Kharagpur campus — 291 exact building footprints, 185 roads &amp; footpaths, Main Building Tower, Clock Tower, Tikka, TSG Lake, Nalanda, Takshashila, Puri Gate &amp; all major halls.</p>
+          <div class="welcome-legend">
+            <span><kbd>WASD</kbd> Move</span>
+            <span><kbd>Shift</kbd> Sprint</span>
+            <span><kbd>C</kbd> Cycle</span>
+            <span><kbd>V</kbd> Camera</span>
+            <span><kbd>M</kbd> Map</span>
+            <span><kbd>T</kbd> Time</span>
+          </div>
+          <button id="start-btn" type="button">Explore Campus</button>
+          <div id="load-status" class="load-status">Generating campus geometry…</div>
+        </div>
+      </div>
+
+      <!-- Minimal top-left HUD -->
+      <div id="hud-top-left" class="hud hidden">
+        <div class="brand-chip">
+          <span class="brand-dot"></span>
+          <span class="brand-title">OpenKGP</span>
+          <span id="fps-badge" class="fps-badge">-- FPS</span>
+        </div>
+        <div id="zone-pill" class="zone-pill">
+          <span class="zone-label">LOCATION</span>
+          <span id="zone-name">Main Building Plaza</span>
+        </div>
+      </div>
+
+      <!-- Top-right quick controls -->
+      <div id="hud-top-right" class="hud hidden">
+        <button id="btn-time" class="chip-btn" title="Cycle time of day (T)">
+          <span id="time-icon">☀️</span>
+          <span id="time-label">Afternoon</span>
+        </button>
+        <button id="btn-camera" class="chip-btn" title="Toggle First / Third Person (V)">
+          <span id="cam-label">3rd Person</span>
+        </button>
+        <button id="btn-cycle" class="chip-btn" title="Mount / Dismount Cycle (C)">
+          <span id="cycle-label">🚲 Ride</span>
+        </button>
+        <button id="btn-quality" class="chip-btn" title="Graphics quality preset">
+          <span id="quality-label">Balanced</span>
+        </button>
+        <button id="btn-map" class="chip-btn" title="Open campus map / fast travel (M)">
+          <span>🗺️ Map</span>
+        </button>
+      </div>
+
+      <!-- Bottom-left minimap -->
+      <div id="minimap-wrap" class="hud hidden">
+        <canvas id="minimap-canvas" width="216" height="114"></canvas>
+        <div class="minimap-footer">
+          <span id="coords-label">0, 0</span>
+          <span>M · Fast travel</span>
+        </div>
+      </div>
+
+      <!-- Bottom-right compact key hints -->
+      <div id="hud-bottom-right" class="hud hidden">
+        <div class="hint-row"><kbd>WASD</kbd> Walk · <kbd>Shift</kbd> Run · <kbd>Space</kbd> Jump</div>
+        <div class="hint-row"><kbd>Drag</kbd> / Click to look · <kbd>Scroll</kbd> Zoom</div>
+        <div class="hint-row"><kbd>C</kbd> Cycle · <kbd>V</kbd> View · <kbd>T</kbd> Sky · <kbd>M</kbd> Map</div>
+      </div>
+
+      <!-- Subtle floating interaction hint / toast -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- Expanded interactive map modal -->
+      <div id="fullmap-overlay" class="fullmap-overlay hidden">
+        <div class="fullmap-card">
+          <div class="fullmap-header">
+            <div>
+              <h2>IIT Kharagpur Campus Map</h2>
+              <p>Click any landmark pin to jump directly there</p>
+            </div>
+            <button id="fullmap-close" class="chip-btn" type="button">Close (M)</button>
+          </div>
+          <div class="fullmap-body">
+            <canvas id="fullmap-canvas" width="640" height="640"></canvas>
+            <div id="landmark-list" class="landmark-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D landmark floating labels container -->
+      <div id="labels-layer" class="labels-layer hidden"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
